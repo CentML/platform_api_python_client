@@ -45,6 +45,7 @@ class TestUpdateClusterRequest(unittest.TestCase):
                     gpu_operator = null, 
                     kai_scheduler = null, 
                     metrics_server = null, 
+                    external_secrets = null, 
                     dynamo_platform = null, 
                     final_stack = { }, )
             )
@@ -60,6 +61,7 @@ class TestUpdateClusterRequest(unittest.TestCase):
                     gpu_operator = null, 
                     kai_scheduler = null, 
                     metrics_server = null, 
+                    external_secrets = null, 
                     dynamo_platform = null, 
                     final_stack = { }, ),
         )

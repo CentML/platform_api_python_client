@@ -8311,7 +8311,7 @@ class EXTERNALApi:
     ) -> ListOrganizationGpuQuotaResponse:
         """Get Current Org Gpu Quota
 
-        Return persisted GPU quotas for the caller's organization. Usage fields come later.  ``cluster_id`` filters to that cluster when it is visible. Unknown or invisible cluster IDs return an empty list rather than 404 so this member endpoint does not leak whether a cluster exists.
+        Reading legacy organization GPU quotas is no longer supported.
 
         :param cluster_id:
         :type cluster_id: int
@@ -8347,6 +8347,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -8379,7 +8380,7 @@ class EXTERNALApi:
     ) -> ApiResponse[ListOrganizationGpuQuotaResponse]:
         """Get Current Org Gpu Quota
 
-        Return persisted GPU quotas for the caller's organization. Usage fields come later.  ``cluster_id`` filters to that cluster when it is visible. Unknown or invisible cluster IDs return an empty list rather than 404 so this member endpoint does not leak whether a cluster exists.
+        Reading legacy organization GPU quotas is no longer supported.
 
         :param cluster_id:
         :type cluster_id: int
@@ -8415,6 +8416,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -8447,7 +8449,7 @@ class EXTERNALApi:
     ) -> RESTResponseType:
         """Get Current Org Gpu Quota
 
-        Return persisted GPU quotas for the caller's organization. Usage fields come later.  ``cluster_id`` filters to that cluster when it is visible. Unknown or invisible cluster IDs return an empty list rather than 404 so this member endpoint does not leak whether a cluster exists.
+        Reading legacy organization GPU quotas is no longer supported.
 
         :param cluster_id:
         :type cluster_id: int
@@ -8483,6 +8485,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -13145,6 +13148,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -13216,6 +13220,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -13287,6 +13292,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -17717,6 +17723,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -17784,6 +17791,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -17851,6 +17859,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListOrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -18844,7 +18853,7 @@ class EXTERNALApi:
     ) -> OrganizationGpuQuotaResponse:
         """Put Org Gpu Quota On Cluster
 
-        Persist organization GPU quota on this cluster and apply KAI Queue CRs.  ``gpu_quota`` of -1 is unlimited; a positive value is a hard cap. Rows are never removed. Requires ``CATALOG_TARGET_REVISION`` to contain ``catalog/src/catalog/kai_gpu_queues``.  A 200 means the quota row was saved and an Argo CD sync was requested (not that Queue CRs are already healthy). A 502 means the row was saved but the Application upsert/sync request failed; re-issue this idempotent PUT to retry.
+        Updating legacy organization GPU quotas is no longer supported.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -18886,6 +18895,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -18920,7 +18930,7 @@ class EXTERNALApi:
     ) -> ApiResponse[OrganizationGpuQuotaResponse]:
         """Put Org Gpu Quota On Cluster
 
-        Persist organization GPU quota on this cluster and apply KAI Queue CRs.  ``gpu_quota`` of -1 is unlimited; a positive value is a hard cap. Rows are never removed. Requires ``CATALOG_TARGET_REVISION`` to contain ``catalog/src/catalog/kai_gpu_queues``.  A 200 means the quota row was saved and an Argo CD sync was requested (not that Queue CRs are already healthy). A 502 means the row was saved but the Application upsert/sync request failed; re-issue this idempotent PUT to retry.
+        Updating legacy organization GPU quotas is no longer supported.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -18962,6 +18972,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -18996,7 +19007,7 @@ class EXTERNALApi:
     ) -> RESTResponseType:
         """Put Org Gpu Quota On Cluster
 
-        Persist organization GPU quota on this cluster and apply KAI Queue CRs.  ``gpu_quota`` of -1 is unlimited; a positive value is a hard cap. Rows are never removed. Requires ``CATALOG_TARGET_REVISION`` to contain ``catalog/src/catalog/kai_gpu_queues``.  A 200 means the quota row was saved and an Argo CD sync was requested (not that Queue CRs are already healthy). A 502 means the row was saved but the Application upsert/sync request failed; re-issue this idempotent PUT to retry.
+        Updating legacy organization GPU quotas is no longer supported.
 
         :param cluster_id: (required)
         :type cluster_id: int
@@ -19038,6 +19049,7 @@ class EXTERNALApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OrganizationGpuQuotaResponse",
+            '410': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

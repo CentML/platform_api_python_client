@@ -56,7 +56,7 @@ class GetInferenceV3DeploymentResponse(BaseModel):
     min_replicas: StrictInt
     max_replicas: StrictInt
     concurrency: Optional[StrictInt] = None
-    cooldown_period: Optional[StrictInt] = 1800
+    cooldown_period: Optional[StrictInt] = Field(default=None, description="Requested scale-down cooldown in seconds. An unset request reports null and uses the platform default of 1800 seconds. Older revisions without a stored request report the cooldown from their rendered configuration, or null if it is absent.")
     healthcheck: Optional[StrictStr] = None
     endpoint_certificate_authority: Optional[StrictStr] = None
     endpoint_bearer_token: Optional[StrictStr] = None
@@ -172,6 +172,11 @@ class GetInferenceV3DeploymentResponse(BaseModel):
         if self.concurrency is None and "concurrency" in self.model_fields_set:
             _dict['concurrency'] = None
 
+        # set to None if cooldown_period (nullable) is None
+        # and model_fields_set contains the field
+        if self.cooldown_period is None and "cooldown_period" in self.model_fields_set:
+            _dict['cooldown_period'] = None
+
         # set to None if healthcheck (nullable) is None
         # and model_fields_set contains the field
         if self.healthcheck is None and "healthcheck" in self.model_fields_set:
@@ -269,7 +274,7 @@ class GetInferenceV3DeploymentResponse(BaseModel):
             "min_replicas": obj.get("min_replicas"),
             "max_replicas": obj.get("max_replicas"),
             "concurrency": obj.get("concurrency"),
-            "cooldown_period": obj.get("cooldown_period") if obj.get("cooldown_period") is not None else 1800,
+            "cooldown_period": obj.get("cooldown_period"),
             "healthcheck": obj.get("healthcheck"),
             "endpoint_certificate_authority": obj.get("endpoint_certificate_authority"),
             "endpoint_bearer_token": obj.get("endpoint_bearer_token"),

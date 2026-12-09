@@ -2380,11 +2380,7 @@ No authorization required
 
 Get Current Org Gpu Quota
 
-Return persisted GPU quotas for the caller's organization. Usage fields come later.
-
-``cluster_id`` filters to that cluster when it is visible. Unknown or invisible
-cluster IDs return an empty list rather than 404 so this member endpoint does
-not leak whether a cluster exists.
+Reading legacy organization GPU quotas is no longer supported.
 
 ### Example
 
@@ -2454,6 +2450,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**410** | Legacy GPU quota management has been retired |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -3838,6 +3835,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**410** | Legacy GPU quota management has been retired |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -5139,6 +5137,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**410** | Legacy GPU quota management has been retired |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -5392,14 +5391,7 @@ Name | Type | Description  | Notes
 
 Put Org Gpu Quota On Cluster
 
-Persist organization GPU quota on this cluster and apply KAI Queue CRs.
-
-``gpu_quota`` of -1 is unlimited; a positive value is a hard cap. Rows are never
-removed. Requires ``CATALOG_TARGET_REVISION`` to contain ``catalog/src/catalog/kai_gpu_queues``.
-
-A 200 means the quota row was saved and an Argo CD sync was requested (not that
-Queue CRs are already healthy). A 502 means the row was saved but the Application
-upsert/sync request failed; re-issue this idempotent PUT to retry.
+Updating legacy organization GPU quotas is no longer supported.
 
 ### Example
 
@@ -5474,6 +5466,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**410** | Legacy GPU quota management has been retired |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

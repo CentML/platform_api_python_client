@@ -34,6 +34,7 @@ class CloudProvider(str, Enum):
     VULTR = 'vultr'
     INTEL = 'intel'
     COREWEAVE = 'coreweave'
+    OCI = 'oci'
     UNKNOWN = 'unknown'
 
     @classmethod

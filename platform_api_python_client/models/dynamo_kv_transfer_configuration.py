@@ -28,7 +28,7 @@ class DynamoKvTransferConfiguration(BaseModel):
     """
     DynamoKvTransferConfiguration
     """ # noqa: E501
-    policy: DynamoKvTransferPolicy = Field(description="allow_tcp uses platform-managed NIXL/UCX and permits TCP; it does not force TCP or guarantee RDMA. require_gpu_direct_rdma selects EKS EFA device requirements and GPU-buffer transfer over LIBFABRIC without TCP fallback. A compatible EFA chart and runtime image are prerequisites; the API does not validate their capabilities. Device availability is resolved during scheduling.")
+    policy: DynamoKvTransferPolicy = Field(description="allow_tcp uses platform-managed NIXL/UCX and permits TCP; it does not force TCP or guarantee RDMA. require_gpu_direct_rdma claims the cluster's RDMA devices for GPU-buffer transfer: on AWS EKS an EFA over LIBFABRIC, without TCP fallback; for dynamo deployments, on Nebius an InfiniBand port and on OCI a RoCE rail, both over UCX. From Dynamo chart 1.0.28 their UCX transports exclude TCP unless the caller sets UCX_TLS; a revision pinned to an earlier chart keeps UCX's TCP fallback. A compatible chart and runtime image are prerequisites; the API does not validate their capabilities. Device availability is resolved during scheduling.")
     __properties: ClassVar[List[str]] = ["policy"]
 
     model_config = ConfigDict(

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.42.0"
+__version__ = "4.43.0"
 
 # Define package exports
 __all__ = [
@@ -41,6 +41,8 @@ __all__ = [
     "CclusterCatalogsClusterBaseCertManagerChartValues",
     "CclusterCatalogsClusterBaseCertManagerValues",
     "CclusterCatalogsClusterBaseDynamoPlatformValues",
+    "CclusterCatalogsClusterBaseExternalSecretsChartValues",
+    "CclusterCatalogsClusterBaseExternalSecretsValues",
     "CclusterCatalogsClusterBaseGpuOperatorChartValues",
     "CclusterCatalogsClusterBaseGpuOperatorValues",
     "CclusterCatalogsClusterBaseIngressNginxChartValues",
@@ -257,6 +259,8 @@ from platform_api_python_client.models.ccluster_catalogs_cluster_base_argo_rollo
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_cert_manager_chart_values import CclusterCatalogsClusterBaseCertManagerChartValues as CclusterCatalogsClusterBaseCertManagerChartValues
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_cert_manager_values import CclusterCatalogsClusterBaseCertManagerValues as CclusterCatalogsClusterBaseCertManagerValues
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_dynamo_platform_values import CclusterCatalogsClusterBaseDynamoPlatformValues as CclusterCatalogsClusterBaseDynamoPlatformValues
+from platform_api_python_client.models.ccluster_catalogs_cluster_base_external_secrets_chart_values import CclusterCatalogsClusterBaseExternalSecretsChartValues as CclusterCatalogsClusterBaseExternalSecretsChartValues
+from platform_api_python_client.models.ccluster_catalogs_cluster_base_external_secrets_values import CclusterCatalogsClusterBaseExternalSecretsValues as CclusterCatalogsClusterBaseExternalSecretsValues
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_gpu_operator_chart_values import CclusterCatalogsClusterBaseGpuOperatorChartValues as CclusterCatalogsClusterBaseGpuOperatorChartValues
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_gpu_operator_values import CclusterCatalogsClusterBaseGpuOperatorValues as CclusterCatalogsClusterBaseGpuOperatorValues
 from platform_api_python_client.models.ccluster_catalogs_cluster_base_ingress_nginx_chart_values import CclusterCatalogsClusterBaseIngressNginxChartValues as CclusterCatalogsClusterBaseIngressNginxChartValues

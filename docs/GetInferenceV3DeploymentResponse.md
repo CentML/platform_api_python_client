@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **min_replicas** | **int** |  | 
 **max_replicas** | **int** |  | 
 **concurrency** | **int** |  | [optional] 
-**cooldown_period** | **int** |  | [optional] [default to 1800]
+**cooldown_period** | **int** | Requested scale-down cooldown in seconds. An unset request reports null and uses the platform default of 1800 seconds. Older revisions without a stored request report the cooldown from their rendered configuration, or null if it is absent. | [optional] 
 **healthcheck** | **str** |  | [optional] 
 **endpoint_certificate_authority** | **str** |  | [optional] 
 **endpoint_bearer_token** | **str** |  | [optional] 

@@ -6,7 +6,7 @@ ModelExpress peer weight transfer between the workers of one pool, in either ser
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**policy** | [**DynamoWeightTransferPolicy**](DynamoWeightTransferPolicy.md) | The default and only policy, so an empty object opts in. require_gpu_direct_rdma makes a starting worker pull the model&#39;s weights GPU to GPU from a worker of the same pool that already serves the same model_revision commit, over the cluster&#39;s GPU-direct RDMA fabric (currently AWS EFA only), instead of downloading the checkpoint. A pool&#39;s first worker, or one without a reachable peer, falls back to the usual loader. The chart and runtime image prerequisites of require_gpu_direct_rdma KV transfer apply; the API does not validate them. | [optional] 
+**policy** | [**DynamoWeightTransferPolicy**](DynamoWeightTransferPolicy.md) | The default and only policy, so an empty object opts in. require_gpu_direct_rdma makes a starting worker pull the model&#39;s weights GPU to GPU from a worker of the same pool that already serves the same model_revision commit, over the cluster&#39;s GPU-direct RDMA fabric (AWS EFA, Nebius InfiniBand or OCI RoCE), instead of downloading the checkpoint. A pool&#39;s first worker, or one without a reachable peer, falls back to the usual loader. The chart and runtime image prerequisites of require_gpu_direct_rdma KV transfer apply; the API does not validate them. | [optional] 
 
 ## Example
 

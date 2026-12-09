@@ -28,7 +28,7 @@ class DynamoWeightTransferConfiguration(BaseModel):
     """
     ModelExpress peer weight transfer between the workers of one pool, in either serving mode.
     """ # noqa: E501
-    policy: Optional[DynamoWeightTransferPolicy] = Field(default=None, description="The default and only policy, so an empty object opts in. require_gpu_direct_rdma makes a starting worker pull the model's weights GPU to GPU from a worker of the same pool that already serves the same model_revision commit, over the cluster's GPU-direct RDMA fabric (currently AWS EFA only), instead of downloading the checkpoint. A pool's first worker, or one without a reachable peer, falls back to the usual loader. The chart and runtime image prerequisites of require_gpu_direct_rdma KV transfer apply; the API does not validate them.")
+    policy: Optional[DynamoWeightTransferPolicy] = Field(default=None, description="The default and only policy, so an empty object opts in. require_gpu_direct_rdma makes a starting worker pull the model's weights GPU to GPU from a worker of the same pool that already serves the same model_revision commit, over the cluster's GPU-direct RDMA fabric (AWS EFA, Nebius InfiniBand or OCI RoCE), instead of downloading the checkpoint. A pool's first worker, or one without a reachable peer, falls back to the usual loader. The chart and runtime image prerequisites of require_gpu_direct_rdma KV transfer apply; the API does not validate them.")
     __properties: ClassVar[List[str]] = ["policy"]
 
     model_config = ConfigDict(

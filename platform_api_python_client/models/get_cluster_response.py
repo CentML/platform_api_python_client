@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +33,9 @@ class GetClusterResponse(BaseModel):
     region: Optional[StrictStr] = None
     deployment_creation_disabled: Optional[StrictBool] = False
     managed_by_ccluster: StrictBool
-    __properties: ClassVar[List[str]] = ["id", "cluster_name", "display_name", "region", "deployment_creation_disabled", "managed_by_ccluster"]
+    rdma_enabled: StrictBool = Field(description="The cluster is set up for GPU Direct RDMA. Device availability may vary.")
+    gpu_dra_enabled: StrictBool = Field(description="The cluster supports GPU DRA. With RDMA enabled, compatible hardware and charts can claim RDMA devices per GPU instead of per worker.")
+    __properties: ClassVar[List[str]] = ["id", "cluster_name", "display_name", "region", "deployment_creation_disabled", "managed_by_ccluster", "rdma_enabled", "gpu_dra_enabled"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,7 +98,9 @@ class GetClusterResponse(BaseModel):
             "display_name": obj.get("display_name"),
             "region": obj.get("region"),
             "deployment_creation_disabled": obj.get("deployment_creation_disabled") if obj.get("deployment_creation_disabled") is not None else False,
-            "managed_by_ccluster": obj.get("managed_by_ccluster")
+            "managed_by_ccluster": obj.get("managed_by_ccluster"),
+            "rdma_enabled": obj.get("rdma_enabled"),
+            "gpu_dra_enabled": obj.get("gpu_dra_enabled")
         })
         return _obj
 

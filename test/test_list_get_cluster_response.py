@@ -42,7 +42,9 @@ class TestListGetClusterResponse(unittest.TestCase):
                         display_name = '', 
                         region = '', 
                         deployment_creation_disabled = True, 
-                        managed_by_ccluster = True, )
+                        managed_by_ccluster = True, 
+                        rdma_enabled = True, 
+                        gpu_dra_enabled = True, )
                     ]
             )
         else:
@@ -54,7 +56,9 @@ class TestListGetClusterResponse(unittest.TestCase):
                         display_name = '', 
                         region = '', 
                         deployment_creation_disabled = True, 
-                        managed_by_ccluster = True, )
+                        managed_by_ccluster = True, 
+                        rdma_enabled = True, 
+                        gpu_dra_enabled = True, )
                     ],
         )
         """

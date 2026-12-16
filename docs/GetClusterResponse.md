@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **region** | **str** |  | [optional] 
 **deployment_creation_disabled** | **bool** |  | [optional] [default to False]
 **managed_by_ccluster** | **bool** |  | 
+**rdma_enabled** | **bool** | The cluster is set up for GPU Direct RDMA. Device availability may vary. | 
+**gpu_dra_enabled** | **bool** | The cluster supports GPU DRA. With RDMA enabled, compatible hardware and charts can claim RDMA devices per GPU instead of per worker. | 
 
 ## Example
 
